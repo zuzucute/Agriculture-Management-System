@@ -136,8 +136,8 @@ $qsqlworkrq = mysqli_query($con,$sqlworkrq);
 								  $qsqlcty = mysqli_query($con,$sqlcty);
 								  $rscty = mysqli_fetch_array($qsqlcty);	
 								  
-								 echo ucfirst($rsworker[name]) ."<br>".
-								      $rsworker[address] ."<br>".
+								 echo htmlspecialchars(ucfirst($rsworker[name])) ."<br>".
+								      htmlspecialchars($rsworker[address]) ."<br>".
 								      $rscty[city] ."<br>".
 								      $rsst[state] ."<br>". 
 									  $rscntry[country] ."<br>".
