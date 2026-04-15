@@ -79,9 +79,12 @@ $rscustomer = mysqli_fetch_array($qsqlcustomer);
 			for($icount=0; $icount < count($_POST[buyingproduct]); $icount++)
 			{
 				echo "<input type='hidden' name='buyingproduct[]' value='$buyingproduct[$icount]' >";
-				  $sql = "SELECT * FROM product_purchase_record where customer_id='$_SESSION[customerid]' AND purchase_record_id='$buyingproduct[$icount]' ";
-				  $qsql = mysqli_query($con,$sql);
-				  $rs = mysqli_fetch_array($qsql);
+				  $stmt = mysqli_prepare($con, "SELECT * FROM product_purchase_record WHERE customer_id=? AND purchase_record_id=?");
+				  mysqli_stmt_bind_param($stmt, "ii", $_SESSION['customerid'], $buyingproduct[$icount]);
+				  mysqli_stmt_execute($stmt);
+				  $result = mysqli_stmt_get_result($stmt);
+				  $rs = mysqli_fetch_array($result);
+				  mysqli_stmt_close($stmt);
 				  
 					$sql1 = "SELECT * FROM selling_product WHERE selling_prod_id='$rs[selling_prod_id]'";
 					  $qsql1 = mysqli_query($con,$sql1);
